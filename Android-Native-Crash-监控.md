@@ -1,0 +1,1 @@
+通过编译BreakPad实现native Crash的监控，生成dump文件
