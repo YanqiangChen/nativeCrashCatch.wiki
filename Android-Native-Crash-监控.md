@@ -20,6 +20,16 @@ https://github.com/google/breakpad
 
 ## 3.breakpad使用
 1.breakpad/android/sample_app/jni/test_breakpad.cpp文件详细使用步骤，项目nativecrash.cpp也演示了使用步骤（详细参考项目）
+google_breakpad::MinidumpDescriptor descriptor(path);   //patch传入生成dump文件的目录
+static google_breakpad::ExceptionHandler eh(descriptor, NULL, DumpCallback,NULL, true, -1);   //传入对应的回调
+
+2.测试代码
+volatile int* a = reinterpret_cast<volatile int*>(NULL);
+    *a = 1;  生产一个报错
+
+3.此时会在nativecrash目录下生成对应的dump文件
+
+## 4.dump文件的解析
 
 
 
