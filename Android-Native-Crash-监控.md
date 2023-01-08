@@ -29,7 +29,30 @@ volatile int* a = reinterpret_cast<volatile int*>(NULL);
 
 3.此时会在nativecrash目录下生成对应的dump文件
 
+<img width="322" alt="image" src="https://user-images.githubusercontent.com/18739805/211181944-27727765-84da-416b-8c34-2af8d174f362.png">
+
+
 ## 4.dump文件的解析
+
+Android studo安装目录自带了一份minidump_stackwalk自带的minidump_stackwalk可以在mac上直接运行 解析dmp文件
+/Applications/Android Studio.app/Contents/bin/lldb/bin/minidump_stackwalk
+
+
+minidump_stackwalk aaa.dmp > crash.txt
+输出文件显示崩溃日志信息，根据日志的寄存器地址信息，有符合信息的so，使用工具 /Users/chenyanqiang/Library/Android/sdk/ndk/20.0.5594570/toolchains/x86_64-4.9/prebuilt/darwin-x86_64/bin/x86_64-linux-android-addr2line把寄存器地址转换为对应的符号
+
+
+arm-linux-androideabi-addr2line -C -f -e SOPATH Address
+
+
+-C -f           //打印错误行数所在的函数名称
+  -e                //打印错误地址的对应路径及行数
+  SOPATH       //so库路径 
+  Address       //需要转换的堆栈错误信息地址，可以添加多个，但是中间要用空格隔开
+
+
+
+
 
 
 
