@@ -36,6 +36,7 @@ volatile int* a = reinterpret_cast<volatile int*>(NULL);
 
 Android studo安装目录自带了一份minidump_stackwalk自带的minidump_stackwalk可以在mac上直接运行 解析dmp文件
 /Applications/Android Studio.app/Contents/bin/lldb/bin/minidump_stackwalk
+或者/Applications/Android\ Studio.app/Contents/plugins/android-ndk/resources/lldb/bin/minidump_stackwalk 
 
 
 minidump_stackwalk aaa.dmp > crash.txt
