@@ -40,7 +40,7 @@ Android studo安装目录自带了一份minidump_stackwalk自带的minidump_stac
 
 
 minidump_stackwalk aaa.dmp > crash.txt
-输出文件显示崩溃日志信息，根据日志的寄存器地址信息，有符合信息的so，使用工具 /Users/chenyanqiang/Library/Android/sdk/ndk/20.0.5594570/toolchains/x86_64-4.9/prebuilt/darwin-x86_64/bin/x86_64-linux-android-addr2line把寄存器地址转换为对应的符号
+输出文件显示崩溃日志信息，根据日志的寄存器地址信息，有符合信息的so，使用工具 /Users/chenyanqiang/Library/Android/sdk/ndk/21.4.7075529/toolchains/aarch64-linux-android-4.9/prebuilt/darwin-x86_64/bin/aarch64-linux-android-addr2line把寄存器地址转换为对应的符号
 
 
 arm-linux-androideabi-addr2line -C -f -e SOPATH Address
