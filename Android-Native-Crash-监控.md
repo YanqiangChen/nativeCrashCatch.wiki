@@ -38,10 +38,44 @@ Android studo安装目录自带了一份minidump_stackwalk自带的minidump_stac
 /Applications/Android Studio.app/Contents/bin/lldb/bin/minidump_stackwalk
 或者/Applications/Android\ Studio.app/Contents/plugins/android-ndk/resources/lldb/bin/minidump_stackwalk 
 
-
+`
+<img width="724" alt="image" src="https://github.com/YanqiangChen/nativeCrashCatch/assets/18739805/74961982-ddf9-452e-896d-a058f518066b">
+`
 minidump_stackwalk aaa.dmp > crash.txt
 输出文件显示崩溃日志信息，根据日志的寄存器地址信息，有符合信息的so，使用工具 /Users/chenyanqiang/Library/Android/sdk/ndk/21.4.7075529/toolchains/aarch64-linux-android-4.9/prebuilt/darwin-x86_64/bin/aarch64-linux-android-addr2line把寄存器地址转换为对应的符号
+`Operating system: Android
+                  0.0.0 Linux 4.14.116 #1 SMP PREEMPT Mon Apr 17 12:57:46 CST 2023 aarch64
+CPU: arm64
+     8 CPUs
 
+Crash reason:  SIGSEGV
+Crash address: 0x0
+Process uptime: not available
+
+Thread 0 (crashed)
+ 0  libnativecrash.so + 0x27d24
+     x0 = 0x0000007d612f3980    x1 = 0x0000007fc8bf4544
+     x2 = 0x0000007d612108b0    x3 = 0x0000007de6cf9020
+     x4 = 0x0000000000000004    x5 = 0x0000007de695147e
+     x6 = 0x0000007fc8bf47a0    x7 = 0x0000007d61210800
+     x8 = 0x0000000000000000    x9 = 0x0000000000000001
+    x10 = 0x0000000000430000   x11 = 0x0000007d611ce000
+    x12 = 0x0000007de4daf740   x13 = 0x7b685b6d331e28ef
+    x14 = 0x0000000000000006   x15 = 0xffffffffffffffff
+    x16 = 0x0000007cf3ecbd08   x17 = 0x0000007de4b65f80
+    x18 = 0x0000007de7340000   x19 = 0x0000007d61210800
+    x20 = 0x0000000000000000   x21 = 0x0000007d61210800
+    x22 = 0x0000007fc8bf47b0   x23 = 0x0000007de695147b
+    x24 = 0x0000000000000000   x25 = 0x0000007de6cf9020
+    x26 = 0x0000007d612108b0   x27 = 0x0000000000000000
+    x28 = 0x0000007fc8bf4540    fp = 0x0000007fc8bf4540
+     lr = 0x0000007d60d15354    sp = 0x0000007fc8bf4500
+     pc = 0x0000007cf3ecbd24
+    Found by: given as instruction pointer in context
+ 1  libart.so + 0x151350
+     fp = 0x19ee496000000001    lr = 0x6572622f65686361
+     sp = 0x0000007fc8bf4550    pc = 0x0000007d60d15354
+    Found by: previous frame's frame pointer`
 
 arm-linux-androideabi-addr2line -C -f -e SOPATH Address
 
